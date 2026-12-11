@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HS Intro Animation</title>
+  <title>HS Wallpapers</title>
   <style>
     :root {
       --bg-color: #0b0d10;
@@ -11,6 +11,8 @@
       --logo-size-desktop: 48px;
       --logo-size-mobile: 42px;
       --accent-glow: rgba(120, 190, 255, 0.25);
+      --card-bg: #12161c;
+      --card-border: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -41,12 +43,31 @@
       z-index: 10;
     }
 
+    #brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
     /* Invisible placeholder holding the exact desktop/mobile logo slot */
     #logo-slot {
       width: var(--logo-size-desktop);
       height: var(--logo-size-desktop);
       flex-shrink: 0;
     }
+
+    #site-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #e6ebf2;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #site-title.visible { opacity: 1; }
 
     /* Fullscreen Intro Backdrop */
     #intro-backdrop {
@@ -58,9 +79,7 @@
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #intro-backdrop.fade-out {
-      opacity: 0;
-    }
+    #intro-backdrop.fade-out { opacity: 0; }
 
     /* The Animated HS Graphic */
     #hs-logo {
@@ -75,26 +94,137 @@
       transform: scale(0.82);
     }
 
-    /* Subtle Replay Control (Optional - remove if unwanted) */
-    #replay-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #cbd5e1;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity 0.4s ease, background 0.2s ease;
-    }
-
-    #replay-btn.visible {
-      opacity: 1;
-    }
-
-    #replay-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
+    /* Instagram link (replaced the old Replay button) */
+    #ig-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
       color: #ffffff;
+      opacity: 0;
+      transition: opacity 0.4s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    #ig-link.visible { opacity: 1; }
+    #ig-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: scale(1.08);
+    }
+    #ig-link svg { display: block; }
+
+    /* ---- Wallpaper Gallery ---- */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: calc(var(--header-height) + 32px) 24px 64px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    main.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #gallery-intro {
+      color: #9aa7b5;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+    }
+
+    /* Few wallpapers: bigger, centered cards so the page doesn't look empty */
+    #gallery.few {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 240px));
+      justify-content: center;
+      gap: 24px;
+    }
+
+    /* Many wallpapers: tighter, denser grid */
+    #gallery.many {
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    #gallery.many .wallpaper-card .meta {
+      padding: 8px 9px 10px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    #gallery.many .wallpaper-card a.download {
+      text-align: center;
+    }
+
+    .wallpaper-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .wallpaper-card:hover {
+      border-color: rgba(120, 190, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .wallpaper-card img {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      object-fit: cover;
+      display: block;
+      background: #0e1116;
+    }
+
+    .wallpaper-card .meta {
+      padding: 10px 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wallpaper-card .name {
+      font-size: 13px;
+      color: #cbd5e1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wallpaper-card a.download {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0b0d10;
+      background: #78beff;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .wallpaper-card a.download:hover { background: #a3d5ff; }
+
+    #empty-state {
+      color: #6b7683;
+      font-size: 14px;
+      padding: 48px 0;
+      text-align: center;
+      display: none;
     }
 
     @media (max-width: 768px) {
@@ -107,6 +237,10 @@
         width: var(--logo-size-mobile);
         height: var(--logo-size-mobile);
       }
+
+      main { padding: calc(64px + 24px) 16px 48px; }
+
+      #gallery { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
     }
   </style>
 </head>
@@ -114,8 +248,17 @@
 
   <!-- Header containing the target destination slot -->
   <header>
-    <div id="logo-slot" aria-hidden="true"></div>
-    <button id="replay-btn" type="button">Replay</button>
+    <div id="brand">
+      <div id="logo-slot" aria-hidden="true"></div>
+      <div id="site-title">HS Wallpapers</div>
+    </div>
+    <a id="ig-link" href="https://www.instagram.com/huntersmith.nef" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @huntersmith.nef" title="@huntersmith.nef">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
   </header>
 
   <!-- Dark Intro Overlay -->
@@ -124,13 +267,81 @@
   <!-- Your HS.png Graphic -->
   <img id="hs-logo" src="HS.png" alt="HS Logo" />
 
+  <!-- Wallpaper Gallery -->
+  <main id="content">
+    <p id="gallery-intro">Phone wallpapers. Tap download to save.</p>
+    <div id="gallery"></div>
+    <p id="empty-state">No wallpapers yet — check back soon.</p>
+  </main>
+
+  <script src="wallpapers.js"></script>
   <script>
+    // ---- Wallpaper manifest: auto-generated by sync.sh from wallpapers/ ----
+    // To add a wallpaper: drop the image into code/wallpapers/ and run sync.sh.
+    // Display name = filename without extension, underscores/hyphens -> spaces.
+    const WALLPAPERS = window.WALLPAPERS || [];
+
+    // ---- Render gallery ----
+    const gallery = document.getElementById("gallery");
+    const emptyState = document.getElementById("empty-state");
+
+    // Adaptive layout: scale the grid to however many wallpapers exist
+    if (WALLPAPERS.length > 0 && WALLPAPERS.length <= 4) {
+      gallery.classList.add("few");
+    } else if (WALLPAPERS.length > 12) {
+      gallery.classList.add("many");
+    }
+
+    const countLine = document.getElementById("gallery-intro");
+    if (WALLPAPERS.length > 0) {
+      countLine.textContent =
+        `${WALLPAPERS.length} phone wallpaper${WALLPAPERS.length === 1 ? "" : "s"}. Tap download to save.`;
+    }
+
+    WALLPAPERS.forEach((wp) => {
+      const card = document.createElement("div");
+      card.className = "wallpaper-card";
+
+      const img = document.createElement("img");
+      img.src = wp.file;
+      img.alt = wp.name + " wallpaper";
+      img.loading = "lazy";
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = wp.name;
+
+      const a = document.createElement("a");
+      a.className = "download";
+      a.href = wp.file;
+      a.download = "";
+      a.textContent = "Download";
+
+      meta.appendChild(name);
+      meta.appendChild(a);
+      card.appendChild(img);
+      card.appendChild(meta);
+      gallery.appendChild(card);
+    });
+
+    if (WALLPAPERS.length === 0) {
+      emptyState.style.display = "block";
+      document.getElementById("gallery-intro").style.display = "none";
+    }
+
+    // ---- Intro animation (unchanged foundation) ----
     const logo = document.getElementById("hs-logo");
     const slot = document.getElementById("logo-slot");
     const backdrop = document.getElementById("intro-backdrop");
-    const replayBtn = document.getElementById("replay-btn");
+    const igLink = document.getElementById("ig-link");
+    const content = document.getElementById("content");
+    const siteTitle = document.getElementById("site-title");
 
     let timers = [];
+    let contentRevealed = false;
 
     function clearTimers() {
       timers.forEach(clearTimeout);
@@ -163,12 +374,19 @@
       logo.style.filter = "drop-shadow(0 0 6px rgba(120, 190, 255, 0.15))";
     }
 
+    function revealContent() {
+      if (contentRevealed) return;
+      contentRevealed = true;
+      content.classList.add("visible");
+      siteTitle.classList.add("visible");
+    }
+
     function playIntro() {
       clearTimers();
 
       // 1. Reset state
       backdrop.classList.remove("fade-out");
-      replayBtn.classList.remove("visible");
+      igLink.classList.remove("visible");
 
       const hero = getHeroRect();
       logo.style.transition = "none";
@@ -209,13 +427,14 @@
           logo.style.filter = "drop-shadow(0 0 6px rgba(120, 190, 255, 0.15))";
 
           backdrop.classList.add("fade-out");
+          revealContent();
         }, 1450)
       );
 
-      // 4. Reveal Replay Button once settled
+      // 4. Reveal Instagram link once settled
       timers.push(
         setTimeout(() => {
-          replayBtn.classList.add("visible");
+          igLink.classList.add("visible");
         }, 2450)
       );
     }
@@ -226,8 +445,6 @@
         snapToSlot();
       }
     });
-
-    replayBtn.addEventListener("click", playIntro);
 
     // Start animation once image is ready
     if (logo.complete) {

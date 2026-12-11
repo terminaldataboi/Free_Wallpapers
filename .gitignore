@@ -1,0 +1,2 @@
+# Deploy tooling lives in the vault, not the deployed site
+sync.sh
