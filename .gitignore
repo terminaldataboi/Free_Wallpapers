@@ -1,2 +1,4 @@
 # Deploy tooling lives in the vault, not the deployed site
 sync.sh
+# macOS Finder junk — never commit
+.DS_Store
