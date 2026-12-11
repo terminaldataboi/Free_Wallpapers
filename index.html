@@ -269,7 +269,7 @@
 
   <!-- Wallpaper Gallery -->
   <main id="content">
-    <p id="gallery-intro">Phone wallpapers. Tap download to save.</p>
+    <p id="gallery-intro">Phone wallpapers. Tap download to save. Free for personal use.</p>
     <div id="gallery"></div>
     <p id="empty-state">No wallpapers yet — check back soon.</p>
   </main>
@@ -295,7 +295,7 @@
     const countLine = document.getElementById("gallery-intro");
     if (WALLPAPERS.length > 0) {
       countLine.textContent =
-        `${WALLPAPERS.length} phone wallpaper${WALLPAPERS.length === 1 ? "" : "s"}. Tap download to save.`;
+        `${WALLPAPERS.length} phone wallpaper${WALLPAPERS.length === 1 ? "" : "s"}. Tap download to save. Free for personal use.`;
     }
 
     WALLPAPERS.forEach((wp) => {
