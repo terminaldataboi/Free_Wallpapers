@@ -1,4 +1,4 @@
-# HS_Webpage
+# Free_Wallpapers
 
 Static page hosting a small collection of phone wallpapers for download.
 Keeps the HS intro animation (logo hero → header slot) as the page's entrance,
@@ -6,8 +6,8 @@ then reveals the wallpaper gallery.
 
 ## Status
 
-- **Live:** https://terminaldataboi.github.io/HS_Webpage/
-- **Repo:** https://github.com/terminaldataboi/HS_Webpage (public, GitHub Pages from `main` root)
+- **Live:** https://terminaldataboi.github.io/Free_Wallpapers/
+- **Repo:** https://github.com/terminaldataboi/Free_Wallpapers (public, GitHub Pages from `main` root)
 - **Stage:** folder-driven gallery; deploy with one command (see below)
 
 ## Layout
@@ -27,7 +27,7 @@ HS_Webpage/
     └── HS.png              # logo source asset
 ```
 
-The deploy repo clone lives at **`~/hs-webpage-repo`** — deliberately
+The deploy repo clone lives at **`~/free-wallpapers-repo`** — deliberately
 *outside* the vault (no nested git inside a Syncthing-synced folder).
 `sync.sh` auto-clones it on first run, so there is zero setup:
 
